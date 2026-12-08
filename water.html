@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Water Tracker · FitBite</title>
+  <meta name="theme-color" content="#7a2a1c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <h1>Water Tracker</h1>
+      <p>Log what you drink. Different drinks count a little differently, and your goal adapts to your weight, activity and today's real weather.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card stack">
+        <div class="ring-wrap">
+          <div id="water-loop"></div>
+          <div class="ring-center">
+            <div class="big" id="ring-ml">0 ml</div>
+            <div class="muted small" id="ring-goal">of 2,000 ml</div>
+          </div>
+        </div>
+        <div class="row" style="justify-content:center">
+          <span class="tag blue" id="pct">0%</span>
+          <span class="tag green" id="streak">0-day streak</span>
+          <span class="tag hidden" id="wx-tag"></span>
+        </div>
+
+        <div>
+          <label for="drink">Drink</label>
+          <select id="drink">
+            <option value="water">Water</option>
+            <option value="sparkling">Sparkling water</option>
+            <option value="tea">Tea</option>
+            <option value="coffee">Coffee</option>
+            <option value="milk">Milk or buttermilk</option>
+            <option value="juice">Juice</option>
+            <option value="sports">Sports drink or coconut water</option>
+            <option value="soda">Soda</option>
+          </select>
+        </div>
+        <div class="quick-pour" id="quick">
+          <button class="btn secondary" type="button" data-ml="150">+150 ml</button>
+          <button class="btn" type="button" data-ml="250">+250 ml glass</button>
+          <button class="btn secondary" type="button" data-ml="500">+500 ml bottle</button>
+        </div>
+        <form id="custom-form" class="row">
+          <input id="custom-ml" type="number" min="10" max="3000" step="10" placeholder="Custom ml" style="flex:1; min-width:120px" aria-label="Custom amount in ml">
+          <button class="btn secondary" type="submit">Add</button>
+        </form>
+        <div id="coach" class="coach hidden"></div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <div class="row"><h2 style="margin:0">Today</h2><span class="spacer"></span><button id="undo" class="btn ghost sm" type="button">Undo last</button></div>
+          <ul class="list" id="log"></ul>
+        </div>
+        <div class="card">
+          <div class="chart-head"><h2>History</h2><span class="spacer"></span>
+            <div class="segmented" role="group" aria-label="Chart range"><button type="button" data-range="7" class="on">Week</button><button type="button" data-range="30">Month</button></div></div>
+          <div id="chart"></div>
+          <div class="legend"><span><i style="background:var(--good-fill)"></i>Goal met</span><span><i class="sw-under"></i>Below goal</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:16px; align-items:start">
+      <div class="card">
+        <h2>Your daily goal</h2>
+        <div class="field-row">
+          <div class="field"><label for="w-weight">Weight (kg)</label><input id="w-weight" type="number" min="20" max="350" step="0.1"></div>
+          <div class="field"><label for="w-activity">Activity</label>
+            <select id="w-activity">
+              <option value="sedentary">Sedentary</option><option value="light">Light</option><option value="moderate">Moderate</option><option value="active">Active</option><option value="very">Very active</option>
+            </select></div>
+          <div class="field"><label for="w-climate">Weather</label>
+            <select id="w-climate"><option value="auto">Live weather (auto)</option><option value="cool">Cool</option><option value="mild">Mild</option><option value="hot">Hot / humid</option></select></div>
+        </div>
+        <div id="wx-box" class="card soft hidden" style="padding:14px; margin-bottom:12px">
+          <p class="weather-line" id="wx-line" style="margin:0 0 8px"></p>
+          <div class="row">
+            <button id="wx-loc" class="btn secondary sm" type="button">Use my location</button>
+            <form id="wx-city-form" class="row" style="flex:1">
+              <input id="wx-city" type="text" placeholder="or type your city" aria-label="City" style="flex:1; min-width:120px" maxlength="60">
+              <button class="btn secondary sm" type="submit">Set</button>
+            </form>
+          </div>
+        </div>
+        <p class="small muted" id="goal-why"></p>
+        <div class="field">
+          <label for="w-override">Set my own goal (ml, optional)</label>
+          <input id="w-override" type="number" min="500" max="8000" step="50" placeholder="Leave empty to use the recommendation">
+        </div>
+        <p class="small muted">Weight and activity are shared with the Food &amp; BMI page. Live weather uses Open-Meteo (free, no account) and only your rough location.</p>
+      </div>
+      <div class="card">
+        <h2>Reminders</h2>
+        <p class="muted small">FitBite sends a browser notification while any FitBite page is open (or installed as an app and running). It stays quiet once you hit your goal.</p>
+        <div class="field-row">
+          <div class="field">
+            <label for="remind">Remind me every</label>
+            <select id="remind">
+              <option value="0">Off</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">90 minutes</option><option value="120">2 hours</option>
+            </select>
+          </div>
+          <div class="field"><label for="q-from">Quiet from</label><select id="q-from"></select></div>
+          <div class="field"><label for="q-to">Until</label><select id="q-to"></select></div>
+        </div>
+        <p class="small muted" id="remind-status"></p>
+        <div class="row"><button id="notif-allow" class="btn secondary sm" type="button">Allow notifications</button><button id="notif-test" class="btn ghost sm" type="button">Send a test</button></div>
+        <h3 style="margin-top:14px">How drinks count</h3>
+        <p class="small muted">Water, sparkling water, milk and sports drinks count fully. Tea and juice count 90%, soda 85%, coffee 80%. These are rough estimates.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/schemas.js"></script>
+  <script src="js/skill.js"></script>
+  <script src="js/providers/ai-provider.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pet.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/agent.js"></script>
+  <script src="js/pages/water.js"></script>
+</body>
+</html>

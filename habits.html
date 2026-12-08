@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habits · FitBite</title>
+  <meta name="theme-color" content="#7a2a1c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <h1>Habits</h1>
+      <p>Sleep, steps, workouts and your daily check-in. Small daily habits are what keep cravings and energy steady.</p>
+    </div>
+
+    <div class="grid grid-2" style="align-items:start">
+      <div class="card" id="checkin"></div>
+      <div class="card">
+        <h2>Today</h2>
+        <div class="grid grid-2" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+          <div><div class="stat-label">Steps</div><div class="stat" id="s-steps">0</div><div class="progress" style="margin-top:6px"><span id="s-steps-bar" style="width:0"></span></div><div class="small muted" id="s-steps-sub"></div></div>
+          <div><div class="stat-label">Sleep last night</div><div class="stat" id="s-sleep">–</div><div class="progress blue" style="margin-top:6px"><span id="s-sleep-bar" style="width:0"></span></div><div class="small muted" id="s-sleep-sub"></div></div>
+        </div>
+        <form id="steps-form" class="row" style="margin-top:16px">
+          <input id="steps-in" type="number" min="1" max="100000" placeholder="Steps" aria-label="Steps" style="flex:1; min-width:110px">
+          <select id="steps-mode" aria-label="Add or set" style="width:auto"><option value="add">Add to today</option><option value="set">Set today's total</option></select>
+          <button class="btn" type="submit">Save steps</button>
+        </form>
+        <div class="row" style="margin-top:8px" id="step-quick">
+          <button type="button" class="btn secondary sm" data-steps="1000">+1,000</button>
+          <button type="button" class="btn secondary sm" data-steps="2000">+2,000 (15 min walk)</button>
+          <button type="button" class="btn secondary sm" data-steps="5000">+5,000</button>
+        </div>
+        <form id="sleep-form" class="row" style="margin-top:16px">
+          <input id="sleep-date" type="date" aria-label="Morning you woke up" style="flex:1; min-width:140px">
+          <input id="sleep-h" type="number" min="0.5" max="16" step="0.25" placeholder="Hours slept" aria-label="Hours slept" style="flex:1; min-width:110px">
+          <select id="sleep-q" aria-label="Sleep quality" style="width:auto"><option value="">Quality</option><option value="1">1 Poor</option><option value="2">2</option><option value="3">3 OK</option><option value="4">4</option><option value="5">5 Great</option></select>
+          <button class="btn" type="submit">Save sleep</button>
+        </form>
+        <p class="small muted" style="margin:8px 0 0">Tip: you can also tell Ask FitBite "slept 7 hours", "walked 6000 steps" or "30 min yoga".</p>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:16px; align-items:start">
+      <div class="card" id="workout-card">
+        <h2>Workouts</h2>
+        <p class="small muted" style="margin-top:-4px">Log exercise and FitBite adds the calories you burned to today's budget on Food &amp; BMI.</p>
+        <form id="wo-form">
+          <div class="field-row">
+            <div class="field"><label for="wo-type">Activity</label><select id="wo-type"></select></div>
+            <div class="field"><label for="wo-min">Minutes</label><input id="wo-min" type="number" min="1" max="600" step="1" placeholder="e.g. 30"></div>
+            <div class="field"><label for="wo-kcal">Calories burned</label><input id="wo-kcal" type="number" min="0" max="3000" step="5" placeholder="Worked out for you"></div>
+          </div>
+          <div class="row"><button class="btn" type="submit">Log workout</button><span class="small muted" id="wo-est"></span></div>
+        </form>
+        <ul class="list" id="wo-list" style="margin-top:12px"></ul>
+        <p class="small muted" id="wo-note" style="margin:8px 0 0">Calories are the extra burned above resting, worked out from your weight. Walks and runs are not added on days your steps are logged, so they are never counted twice.</p>
+      </div>
+
+      <div class="card sync-card" id="sync-card">
+        <div class="sync-qr" id="sync-qr" aria-label="QR code for phone step sync"></div>
+        <div class="sync-body">
+          <h2>Sync steps from your phone</h2>
+          <p class="muted" style="margin-top:-4px">Works with any step app: Google Fit, Samsung Health, Apple Health, Fitbit and others. Scan this code with your phone's camera while the phone is on the same Wi-Fi as this PC. The page that opens lets you send today's steps, import your app's export file, or (on iPhone) send them automatically every day.</p>
+          <div id="sync-status" class="small"></div>
+          <div class="row" style="margin-top:12px">
+            <button type="button" class="btn secondary sm" id="sync-now">Check for new steps</button>
+            <button type="button" class="btn ghost sm" id="sync-copy">Copy phone link</button>
+            <button type="button" class="btn ghost sm" id="sync-reset">Make a new code</button>
+          </div>
+          <p class="small muted" style="margin:10px 0 0">When your phone sends a day, its number replaces that day's total here, because your phone app already counts all your walking. Steps above your usual activity level raise your calorie target for that day.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:16px">
+      <div class="card">
+        <div class="chart-head"><h2>Steps</h2><span class="spacer"></span>
+          <div class="segmented" role="group" aria-label="Steps chart range"><button type="button" data-st-range="7" class="on">Week</button><button type="button" data-st-range="30">Month</button></div></div>
+        <div id="steps-chart"></div>
+      </div>
+      <div class="card">
+        <div class="chart-head"><h2>Sleep</h2><span class="spacer"></span>
+          <div class="segmented" role="group" aria-label="Sleep chart range"><button type="button" data-sl-range="7" class="on">Week</button><button type="button" data-sl-range="30">Month</button></div></div>
+        <div id="sleep-chart"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:16px">
+      <div class="card">
+        <h2>Goals</h2>
+        <div class="field-row">
+          <div class="field"><label for="g-steps">Daily steps</label><input id="g-steps" type="number" min="1000" max="40000" step="500"></div>
+          <div class="field"><label for="g-sleep">Sleep (hours)</label><input id="g-sleep" type="number" min="4" max="12" step="0.25"></div>
+        </div>
+        <p class="small muted">Meeting these counts towards your streaks, badges and your plant's growth.</p>
+      </div>
+      <div class="card">
+        <h2>Recent check-ins</h2>
+        <ul class="list" id="ci-list"></ul>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/schemas.js"></script>
+  <script src="js/skill.js"></script>
+  <script src="js/providers/ai-provider.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pet.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/agent.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/pages/habits.js"></script>
+</body>
+</html>

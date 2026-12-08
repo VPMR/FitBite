@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Step Sync · FitBite</title>
+  <meta name="theme-color" content="#7a2a1c">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner"><span class="brand"><span class="brand-mark" aria-hidden="true">FB</span>FitBite</span><span class="small" style="color:rgba(255,255,255,.7); margin-left:auto">Step sync</span></div>
+  </header>
+
+  <main class="phone-main">
+    <div class="page-head">
+      <h1>Send your steps</h1>
+      <p id="who">Checking the link...</p>
+    </div>
+
+    <div id="blocked" class="card hidden">
+      <h2>This link is not active</h2>
+      <p class="muted" id="blocked-msg"></p>
+      <p class="small muted">On your PC, start FitBite, open Habits and scan the QR code under "Sync steps from your phone" again. Your phone needs to be on the same Wi-Fi as the PC.</p>
+    </div>
+
+    <div id="ready" class="hidden">
+      <div class="card">
+        <h2>Today's steps</h2>
+        <p class="small muted" style="margin-top:-4px">Open your step app (Google Fit, Samsung Health, Apple Health, Fitbit or any other), read today's number and type it here.</p>
+        <form id="manual">
+          <div class="field"><label for="m-steps">Steps</label><input id="m-steps" class="steps-input" type="number" inputmode="numeric" min="0" max="100000" placeholder="0" required></div>
+          <div class="field-row">
+            <div class="field"><label for="m-date">Day</label><input id="m-date" type="date"></div>
+            <div class="field"><label for="m-source">From</label>
+              <select id="m-source">
+                <option>Google Fit</option><option>Samsung Health</option><option>Apple Health</option><option>Fitbit</option>
+                <option>Mi Fitness</option><option>Garmin Connect</option><option>Huawei Health</option><option>Phone</option>
+              </select></div>
+          </div>
+          <button class="btn big" type="submit" style="width:100%">Send to FitBite</button>
+        </form>
+        <div class="status-line small" id="m-status" role="status"></div>
+      </div>
+
+      <div class="card">
+        <h2>Import from your app</h2>
+        <p class="small muted" style="margin-top:-4px">Send weeks of history at once using the export file your app makes. The file is read here on your phone and only the daily step totals are sent.</p>
+        <input id="file" type="file" accept=".zip,.xml,.csv,.json,.txt,application/zip,text/csv,application/json,text/xml" multiple>
+        <div class="status-line small" id="f-status" role="status"></div>
+        <button class="btn hidden" type="button" id="f-send" style="margin-top:10px">Send these days</button>
+        <ul class="how small">
+          <li><strong>Apple Health:</strong> Health app, tap your picture, Export All Health Data, Save to Files. Then choose <code>export.zip</code> here.</li>
+          <li><strong>Google Fit:</strong> on takeout.google.com select only Fit and export. Choose the zip, or the file <code>Daily activity metrics.csv</code> inside it.</li>
+          <li><strong>Samsung Health:</strong> Settings, Download personal data. Choose the file whose name contains <code>step_daily_trend</code> (in Downloads, Samsung Health folder).</li>
+          <li><strong>Fitbit:</strong> export your data and choose the <code>steps-....json</code> files (you can pick several).</li>
+          <li><strong>Any other app:</strong> a CSV with a date column and a steps column works.</li>
+        </ul>
+      </div>
+
+      <details class="card" id="ios">
+        <summary>Send automatically every day (iPhone)</summary>
+        <p class="small muted">A Shortcuts automation reads Apple Health and sends the total to FitBite each evening. It only works while your iPhone is on the same Wi-Fi as the PC and FitBite is running there.</p>
+        <ol class="how small">
+          <li>Open <strong>Shortcuts</strong>, go to <strong>Automation</strong>, tap <strong>+</strong>, choose <strong>Time of Day</strong>, pick a time such as 9:00 PM, Daily, and <strong>Run Immediately</strong>.</li>
+          <li>Add <strong>Find Health Samples</strong>: Type is <strong>Steps</strong>, Start Date is <strong>Today</strong>, Group By <strong>Day</strong>.</li>
+          <li>Add <strong>Calculate Statistics</strong>: <strong>Sum</strong> of Health Samples.</li>
+          <li>Add <strong>Format Date</strong>: Current Date, Custom format <code>yyyy-MM-dd</code>.</li>
+          <li>Add <strong>Get Contents of URL</strong> with the address below, Method <strong>POST</strong>, Request Body <strong>JSON</strong>, and these four fields:
+            <div class="copy-box"><code id="push-url"></code><button type="button" class="btn ghost sm" data-copy="push-url">Copy</button></div>
+            <div class="copy-box"><code>code</code> Text: <code id="code-val"></code><button type="button" class="btn ghost sm" data-copy="code-val">Copy</button></div>
+            <div class="copy-box"><code>steps</code> Number: the Statistics result</div>
+            <div class="copy-box"><code>date</code> Text: the Formatted Date</div>
+            <div class="copy-box"><code>source</code> Text: <code>Apple Health</code></div>
+          </li>
+          <li>Tap the play button once to test. FitBite on the PC shows the steps within a minute. If the number differs from the Health app, use the box above instead.</li>
+        </ol>
+      </details>
+
+      <details class="card" id="android">
+        <summary>Send automatically (Android)</summary>
+        <p class="small muted">Android does not let a web page read Health Connect or Google Fit, so there is no fully built-in way. Two options:</p>
+        <ul class="how small">
+          <li>Use the box at the top whenever you like, or import your app's export file once a week.</li>
+          <li>If you use an automation app that can read your steps and send a web request (for example Tasker or MacroDroid), have it POST JSON to the address below with <code>code</code>, <code>steps</code>, <code>date</code> (yyyy-mm-dd) and <code>source</code>.</li>
+        </ul>
+        <div class="copy-box"><code id="push-url-2"></code><button type="button" class="btn ghost sm" data-copy="push-url-2">Copy</button></div>
+      </details>
+
+      <p class="small muted">Tip: add this page to your home screen so it is one tap away next time.</p>
+    </div>
+  </main>
+  <div class="toast-host" aria-live="polite"></div>
+  <script src="js/sync-phone.js"></script>
+</body>
+</html>

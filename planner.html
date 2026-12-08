@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meal Planner · FitBite</title>
+  <meta name="theme-color" content="#7a2a1c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <h1>Meal Planner</h1>
+      <p>Plan your week from your saved swaps, with simple staples in between. Then turn the plan into a grocery list, and open a recipe for anything on it.</p>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <label for="start" style="margin:0">Week starting</label>
+        <input id="start" type="date" style="width:auto">
+        <span class="spacer"></span>
+        <button id="autofill" class="btn" type="button">Auto-fill the week</button>
+        <button id="clear" class="btn danger sm" type="button">Clear</button>
+      </div>
+      <p class="small muted" id="plan-note" style="margin:10px 0 0"></p>
+      <div class="plan-wrap" style="margin-top:10px">
+        <table class="plan" id="plan"></table>
+      </div>
+      <p class="small muted" style="margin:6px 0 0">Options: your saved swaps (healthier versions, plus the lighter real thing marked "treat") and everyday staples that fit your diet filters. Change any meal with its dropdown.</p>
+      <p class="kcal-note">Calories are approximate estimates, not exact values.</p>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:16px; align-items:start">
+      <div class="card grocery">
+        <div class="row no-print"><h2 style="margin:0">Grocery list</h2><span class="spacer"></span>
+          <button id="copy" class="btn secondary sm" type="button">Copy</button>
+          <button id="print" class="btn secondary sm" type="button">Print</button>
+          <button id="reset" class="btn ghost sm" type="button">Uncheck all</button></div>
+        <p class="small muted" id="g-sub" style="margin:6px 0 12px"></p>
+        <div id="grocery"></div>
+      </div>
+      <div class="card">
+        <h2>Recipe book</h2>
+        <p class="small muted">Simple recipes for your saved swaps and the planner staples.</p>
+        <ul class="list" id="recipes"></ul>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/schemas.js"></script>
+  <script src="js/skill.js"></script>
+  <script src="js/providers/food-data.js"></script>
+  <script src="js/providers/swap-data.js"></script>
+  <script src="js/providers/builtin.js"></script>
+  <script src="js/providers/builtin-food.js"></script>
+  <script src="js/providers/builtin-agent.js"></script>
+  <script src="js/providers/ai-provider.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pet.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/agent.js"></script>
+  <script src="js/pages/planner.js"></script>
+</body>
+</html>

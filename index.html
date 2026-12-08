@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitBite</title>
+  <meta name="theme-color" content="#7a2a1c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <main class="today">
+    <section class="today-head">
+      <div class="today-hello">
+        <h1 id="greeting">Your day at a glance</h1>
+        <p class="today-date" id="today-date">Today</p>
+      </div>
+      <section class="card kolam" id="kolam" aria-label="Today's goals"></section>
+    </section>
+
+    <div class="today-grid">
+      <a class="card card-link today-card" href="tracker.html">
+        <div class="stat-label">Calories left</div>
+        <div class="stat today-stat" id="s-left">–</div>
+        <div class="progress" id="s-cal-bar" style="margin-top:14px"><span style="width:0"></span></div>
+        <div class="small muted" id="s-cal-sub" style="margin-top:8px">Set up your target on Food &amp; BMI</div>
+        <p class="kcal-note">Calories are approximate estimates, not exact values.</p>
+        <div class="today-foot">Log a meal</div>
+      </a>
+
+      <div class="card today-card">
+        <a class="card-cover" href="water.html" aria-label="Open the water tracker"></a>
+        <div class="stat-label">Water</div>
+        <div class="stat today-stat" id="s-water">0 ml</div>
+        <div class="progress blue" style="margin-top:12px"><span id="s-water-bar" style="width:0"></span></div>
+        <div class="row" style="margin-top:8px">
+          <span class="small muted" id="s-water-sub"></span><span class="spacer"></span>
+          <button type="button" class="btn sm lift" id="add-glass">+250 ml</button>
+        </div>
+        <p class="today-tip small" id="water-tip"></p>
+      </div>
+
+      <div class="card today-card">
+        <h2 id="cotd-title" class="today-swap">...</h2>
+        <p class="small muted" id="cotd-why"></p>
+        <a id="cotd-link" class="btn secondary sm" href="swapper.html">See the swap</a>
+        <form id="quick-swap" class="quick-swap" autocomplete="off">
+          <input id="quick-craving" type="text" placeholder="Craving something else?" aria-label="What are you craving?" maxlength="80" required>
+          <button class="btn sm" type="submit">Swap</button>
+        </form>
+      </div>
+    </div>
+
+    <details class="fold" data-fold="home-more">
+      <summary>
+        <span class="fold-title">More for today</span>
+        <span class="small muted" id="more-sub">Your companion, check-in, steps and treat credit</span>
+      </summary>
+      <div class="fold-body">
+        <div class="grid grid-2" style="align-items:start">
+          <div class="card" id="pet"></div>
+          <div class="card" id="checkin"></div>
+        </div>
+        <div class="grid grid-2" style="margin-top:16px">
+          <a class="card card-link" href="habits.html">
+            <div class="stat-label">Steps</div>
+            <div class="stat" id="s-steps">0</div>
+            <div class="small muted" id="s-steps-sub"></div>
+          </a>
+          <a class="card card-link" href="progress.html">
+            <div class="stat-label" id="s-credit-label">Treat credit</div>
+            <div class="stat" id="s-credit">0</div>
+            <div class="small muted" id="s-credit-sub"></div>
+          </a>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/schemas.js"></script>
+  <script src="js/skill.js"></script>
+  <script src="js/providers/ai-provider.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pet.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/agent.js"></script>
+  <script src="js/pages/home.js"></script>
+</body>
+</html>

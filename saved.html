@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved Swaps · FitBite</title>
+  <meta name="theme-color" content="#7a2a1c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <h1>Saved Swaps</h1>
+      <p>Your go-to swaps from the Craving Swapper. Open a recipe, mark the ones you have tried, add notes, or plan them into your week.</p>
+    </div>
+
+    <div id="coach" class="coach hidden" style="margin-bottom:16px"></div>
+
+    <div class="card row" style="margin-bottom:16px">
+      <input id="search" type="search" placeholder="Search saved swaps" aria-label="Search saved swaps" style="flex:1; min-width:180px">
+      <div class="segmented" role="group" aria-label="Filter">
+        <button type="button" data-filter="all" class="on">All</button>
+        <button type="button" data-filter="todo">To try</button>
+        <button type="button" data-filter="tried">Tried</button>
+      </div>
+      <button id="export" class="btn secondary sm" type="button">Export</button>
+      <button id="clear" class="btn danger sm" type="button">Clear all</button>
+    </div>
+
+    <p class="kcal-note" style="margin:-6px 0 12px">Calories are approximate estimates, not exact values.</p>
+    <div id="list" class="grid grid-2"></div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/schemas.js"></script>
+  <script src="js/skill.js"></script>
+  <script src="js/providers/ai-provider.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pet.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/agent.js"></script>
+  <script src="js/pages/saved.js"></script>
+</body>
+</html>

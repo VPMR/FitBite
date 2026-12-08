@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitBite on your phone</title>
+  <meta name="theme-color" content="#7a2a1c">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner"><span class="brand"><span class="brand-mark" aria-hidden="true">FB</span>FitBite</span><span class="small" style="color:rgba(255,255,255,.7); margin-left:auto">Phone setup</span></div>
+  </header>
+
+  <main class="phone-main">
+    <div class="page-head">
+      <h1>FitBite on your phone</h1>
+      <p>Three steps, once. After that FitBite opens like an app, works offline and can scan barcodes.</p>
+    </div>
+
+    <div id="off" class="card hidden">
+      <h2>Phone access is off</h2>
+      <p class="muted">Start FitBite on your PC with Start-FitBite.bat, keep this phone on the same Wi-Fi, and scan the QR code in Settings again.</p>
+    </div>
+
+    <div id="steps">
+      <div class="card">
+        <h2>1. Trust your PC</h2>
+        <p class="muted" style="margin-top:-4px">Your PC made its own security certificate so your phone can talk to it privately. Download it and install it once.</p>
+        <a class="btn" id="ca-link" href="/fitbite-ca.crt" download="FitBite-local-CA.crt">Download certificate</a>
+        <p class="small muted" style="margin:10px 0 0">It is called <strong id="ca-name">FitBite local CA</strong> and only works for addresses on your home network, so it cannot be used for any real website.</p>
+        <details class="more" style="margin-top:10px" id="android-how">
+          <summary>How to install on Android</summary>
+          <ol class="how">
+            <li>Open <strong>Settings</strong> and search for <strong>CA certificate</strong> (or go to Security, Encryption and credentials, Install a certificate).</li>
+            <li>Tap <strong>CA certificate</strong>, then <strong>Install anyway</strong>.</li>
+            <li>Choose <strong>FitBite-local-CA.crt</strong> from Downloads. Your phone may ask for your screen lock.</li>
+          </ol>
+        </details>
+        <details class="more" id="ios-how">
+          <summary>How to install on iPhone or iPad</summary>
+          <ol class="how">
+            <li>Open this page in <strong>Safari</strong>, tap Download certificate, then <strong>Allow</strong>.</li>
+            <li>Open <strong>Settings</strong>, tap <strong>Profile Downloaded</strong> near the top, then <strong>Install</strong>.</li>
+            <li>Go to Settings, General, About, <strong>Certificate Trust Settings</strong> and turn on <strong>FitBite local CA</strong>.</li>
+          </ol>
+        </details>
+        <p class="small muted" style="margin:10px 0 0" id="fp"></p>
+      </div>
+
+      <div class="card">
+        <h2>2. Open FitBite</h2>
+        <p class="muted" style="margin-top:-4px">This uses the secure address. If your phone still says the connection is not private, the certificate is not installed yet.</p>
+        <a class="btn" id="open-app" href="#">Open FitBite</a>
+        <p class="small muted" style="margin:10px 0 0">Address: <code id="app-url"></code></p>
+      </div>
+
+      <div class="card">
+        <h2>3. Add it to your home screen</h2>
+        <ul class="how">
+          <li><strong>Android (Chrome):</strong> tap the menu (three dots), then <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
+          <li><strong>iPhone (Safari):</strong> tap Share, then <strong>Add to Home Screen</strong>.</li>
+        </ul>
+        <p class="small muted" style="margin:10px 0 0">Your phone keeps its own FitBite data. To start with what is on your PC, download a backup in Settings on the PC, send the file to your phone and restore it in Settings there. Your PC must be on and running FitBite for FitBite AI, food search and barcodes.</p>
+      </div>
+    </div>
+  </main>
+  <div class="toast-host" role="status" aria-live="polite"></div>
+  <script src="js/phone.js"></script>
+</body>
+</html>

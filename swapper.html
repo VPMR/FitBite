@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Craving Swapper · FitBite</title>
+  <meta name="theme-color" content="#7a2a1c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <main>
+    <div class="page-head">
+      <h1>Craving Swapper</h1>
+      <p>Type what you are craving. You get a healthier alternative, plus a lighter way to enjoy the real thing when only the real thing will do. Every swap earns treat credit and shows the rupees you save.</p>
+    </div>
+
+    <div class="grid grid-2" style="align-items:start">
+      <div class="card stack">
+        <form id="swap-form" class="swap-form" autocomplete="off">
+          <input id="craving" type="text" placeholder="e.g. samosa, chocolate, pizza..." aria-label="What are you craving?" maxlength="80" required>
+          <button class="btn big" type="submit">Swap it</button>
+        </form>
+        <div class="filter-row" role="group" aria-label="Diet filters">
+          <span class="lbl">Diet</span>
+          <div id="diets" class="chips"></div>
+        </div>
+        <div class="filter-row" role="group" aria-label="How are you feeling?">
+          <span class="lbl">Feeling</span>
+          <div id="moods" class="chips"></div>
+        </div>
+        <div>
+          <div class="small muted" style="margin-bottom:6px">Try one:</div>
+          <div id="examples" class="chips"></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card" id="cotd">
+          <h2 id="cotd-title" class="today-swap" style="margin:4px 0">...</h2>
+          <p class="small muted" id="cotd-why"></p>
+          <button id="cotd-btn" class="btn secondary sm" type="button">See the swap</button>
+        </div>
+        <div class="card">
+          <div class="wallet">
+            <div><div class="stat-label" id="w-credit-label">Treat credit</div><div class="stat" id="w-credit">0</div></div>
+            <div><div class="stat-label">Rupees saved</div><div class="stat" id="w-inr">₹0</div></div>
+            <div><div class="stat-label">Calories saved</div><div class="stat" id="w-kcal">0</div></div>
+          </div>
+          <p class="kcal-note">Calories are approximate estimates, not exact values.</p>
+          <details class="more"><summary>How credit works</summary>
+            <p class="small muted" style="margin:0">Healthier swap +10. Lighter real thing +5. Skipping a craving you were not hungry for +8. A real treat costs 25. If you spend more than you have, you go into craving debt, and your next swaps pay it off.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div id="mood-box" class="coach hidden" style="margin-top:16px"></div>
+
+    <section id="hunger" class="card hidden" style="margin-top:16px" aria-live="polite">
+      <h2 style="margin-bottom:4px">Before the swap: how hungry are you, really?</h2>
+      <p class="small muted" style="margin:0" id="hunger-sub"></p>
+      <div class="hunger" role="group" aria-label="Hunger from 1 to 5">
+        <button type="button" data-h="1"><strong>1</strong><span>Not hungry, just bored</span></button>
+        <button type="button" data-h="2"><strong>2</strong><span>A little</span></button>
+        <button type="button" data-h="3"><strong>3</strong><span>Peckish</span></button>
+        <button type="button" data-h="4"><strong>4</strong><span>Hungry</span></button>
+        <button type="button" data-h="5"><strong>5</strong><span>Starving</span></button>
+      </div>
+      <div class="row" style="margin-top:10px"><button id="hunger-skip" type="button" class="btn ghost sm">Skip this question</button></div>
+    </section>
+
+    <section id="result" class="stack hidden" style="margin-top:20px" aria-live="polite">
+      <div class="row">
+        <h2 id="result-title" style="margin:0"></h2>
+        <span id="result-badge" class="tag"></span>
+        <span class="spacer"></span>
+        <button id="save-btn" class="btn secondary" type="button">Save swap</button>
+      </div>
+      <p id="original" class="muted" style="margin:0"></p>
+      <p id="filter-note" class="small hidden" style="margin:0"></p>
+      <div class="grid grid-2">
+        <article class="swap-option healthy">
+          <h3 id="h-name"></h3>
+          <p class="swap-kind">Healthier alternative</p>
+          <div id="h-diet" class="diet-tags"></div>
+          <p id="h-how"></p>
+          <div class="kcal" id="h-kcal"></div>
+          <div class="small" id="h-inr"></div>
+          <button id="h-recipe" class="btn secondary sm" type="button" style="margin-top:10px">View recipe</button>
+        </article>
+        <article class="swap-option lighter">
+          <h3 id="l-name"></h3>
+          <p class="swap-kind">Lighter way to enjoy the real thing</p>
+          <p id="l-how"></p>
+          <div class="kcal" id="l-kcal"></div>
+          <div class="small" id="l-inr"></div>
+        </article>
+      </div>
+      <p class="kcal-note flush">Calories are approximate estimates, not exact values.</p>
+      <div class="card soft">
+        <h3 style="margin-bottom:8px">What will you do?</h3>
+        <div class="choice-row" id="choices">
+          <button class="btn" type="button" data-choice="healthier">I'll have the healthier one (+10)</button>
+          <button class="btn secondary" type="button" data-choice="lighter">Lighter real thing (+5)</button>
+          <button class="btn secondary" type="button" data-choice="skip">Not hungry, skip it (+8)</button>
+          <button class="btn danger" type="button" data-choice="treat">Spend credit on the real treat (-25)</button>
+        </div>
+        <p class="small muted" id="choice-msg" style="margin:10px 0 0"></p>
+      </div>
+      <div id="coach" class="coach hidden"></div>
+    </section>
+
+    <section class="card" style="margin-top:20px">
+      <div class="row"><h2 style="margin:0">Craving journal</h2><span class="spacer"></span><a class="btn ghost sm" href="progress.html#journal">See trends</a></div>
+      <p class="small muted" id="j-stats" style="margin:6px 0 0"></p>
+      <ul class="list" id="journal"></ul>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/schemas.js"></script>
+  <script src="js/skill.js"></script>
+  <script src="js/providers/food-data.js"></script>
+  <script src="js/providers/swap-data.js"></script>
+  <script src="js/providers/builtin.js"></script>
+  <script src="js/providers/builtin-food.js"></script>
+  <script src="js/providers/builtin-agent.js"></script>
+  <script src="js/providers/ai-provider.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pet.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/agent.js"></script>
+  <script src="js/pages/swapper.js"></script>
+</body>
+</html>
